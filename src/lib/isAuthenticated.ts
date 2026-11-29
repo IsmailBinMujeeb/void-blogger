@@ -9,7 +9,7 @@ export async function requireAuth() {
   });
 
   if (!session) {
-    redirect("/signin");
+    redirect("/login");
   }
 
   return session;
