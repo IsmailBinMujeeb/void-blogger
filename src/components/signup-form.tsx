@@ -49,7 +49,7 @@ export function SignupForm({
       {
         loading: "Creating account...",
         success: () => {
-          router.push("/chat");
+          router.push("/feeds");
           return "Account created!";
         },
         error: "Failed to create account",
