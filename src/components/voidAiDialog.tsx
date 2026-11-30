@@ -121,7 +121,8 @@ export function VoidAIDialog() {
       router.replace(
         `/write?markdown=${encodeURIComponent(res.data.data.markdownContent)}`,
       );
-    } catch {
+    } catch(e) {
+      console.log(e)
       toast.add({
         title: "Failed to generate article.",
         description: "Please check your link and try again.",
