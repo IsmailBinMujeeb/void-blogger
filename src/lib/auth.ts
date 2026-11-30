@@ -10,6 +10,9 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
+  trustedOrigins: [
+    "https://void-1cxcikmuy-ismail-bin-mujeebs-projects.vercel.app",
+  ],
   emailAndPassword: {
     enabled: true,
   },
