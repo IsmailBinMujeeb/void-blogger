@@ -5,10 +5,34 @@ import { transcribeAudio } from "@/lib/transcribeAudio";
 import { Model } from "@/types/model";
 import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
+import Groq from "groq-sdk";
 
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY!,
 });
+
+async function getResponse(prompt: string, model: Model) {
+  if (model.includes("oss")) {
+    const completion = await groq.chat.completions.create({
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      model,
+    });
+    return { text: completion.choices[0].message.content };
+  } else {
+    const response = await ai.models.generateContent({
+      model: model || "gemini-2.5-flash",
+      contents: prompt,
+    });
+
+    return { text: response.text };
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -33,9 +57,8 @@ export async function POST(req: NextRequest) {
     const transcript = await transcribeAudio(info, audioFormat);
     console.log("transcript", transcript);
 
-    const response = await ai.models.generateContent({
-      model: model || "gemini-2.5-flash",
-      contents: `# Role
+    const response = await getResponse(
+      `# Role
 You are an expert content writer, journalist, and editorial storyteller with exceptional skills in transforming raw information into compelling, insightful, and human-like articles.
 
 # Objective
@@ -98,6 +121,8 @@ The input is a spoken conversation, not a written article. Therefore:
 
 # Output Requirements
 - Output the complete article in clean Markdown format.
+- Output must be in the english language descpite of transcribe language.
+- Transcribe can be in any language but the output article must be in english.
 - Include an engaging H1 title.
 - Use H2 and H3 headings appropriately.
 - Use bold formatting to emphasize important concepts sparingly.
@@ -124,7 +149,8 @@ ${transcript}
 
 # Output
 Return only the final Markdown article.`,
-    });
+      model || "gemini-2.5-flash",
+    );
 
     if (!response.text) {
       return NextResponse.json(

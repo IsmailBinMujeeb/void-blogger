@@ -53,7 +53,7 @@ export default function Page() {
         toast.add({ title: "Invalid title length.", type: "error" });
       }
       toast.promise(
-        axios.post(`/api/article/create`, {
+        axios.post<{success: boolean, message: string, data: {slug: string}}>(`/api/article/create`, {
           content: c,
           title: title,
           cover_image: "/void.png",
@@ -62,8 +62,8 @@ export default function Page() {
         {
           error: () => `Failed to save article`,
           loading: `Saving article...`,
-          success() {
-            router.push("/feeds");
+          success(res) {
+            router.push(`/edit/${res.data.data.slug}`);
             return `Article saved`;
           },
         },

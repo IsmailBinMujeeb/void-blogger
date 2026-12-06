@@ -9,4 +9,6 @@ export type Model =
   | "gemini-3.8-flash"
   | "gemini-4-hydrogen"
   | "gemma-4-26b-a4b-it"
-  | "gemma-4-31b-it";
+  | "gemma-4-31b-it"
+  | "openai/gpt-oss-120b"
+  | "openai/gpt-oss-20b";

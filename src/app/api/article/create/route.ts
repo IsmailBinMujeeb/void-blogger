@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Data received successfully",
-      data: body,
+      data: {slug},
     });
   } catch (error) {
     return NextResponse.json(

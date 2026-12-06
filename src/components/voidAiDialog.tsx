@@ -18,9 +18,7 @@ import { toast } from "./ui/toast";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { OrbitingSpheres } from "./loader";
-import {
-  InputGroupButton,
-} from "./ui/input-group";
+import { InputGroupButton } from "./ui/input-group";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,6 +35,19 @@ export const MODEL_PROVIDERS: {
   provider: string;
   models: { label: string; model: Model }[];
 }[] = [
+  {
+    provider: "Open AI",
+    models: [
+      {
+        label: "GPT OSS 120b",
+        model: "openai/gpt-oss-120b",
+      },
+      {
+        label: "GPT OSS 20b",
+        model: "openai/gpt-oss-20b",
+      },
+    ],
+  },
   {
     provider: "Gemini",
     models: [
@@ -71,6 +82,10 @@ export const MODEL_PROVIDERS: {
       {
         label: "Gemini 3.8 Flash",
         model: "gemini-3.8-flash",
+      },
+      {
+        label: "Gemini Hydrogen",
+        model: "gemini-4-hydrogen",
       },
     ],
   },
@@ -121,8 +136,8 @@ export function VoidAIDialog() {
       router.replace(
         `/write?markdown=${encodeURIComponent(res.data.data.markdownContent)}`,
       );
-    } catch(e) {
-      console.log(e)
+    } catch (e) {
+      console.log(e);
       toast.add({
         title: "Failed to generate article.",
         description: "Please check your link and try again.",
@@ -166,7 +181,7 @@ export function VoidAIDialog() {
               </FieldGroup>
               <DropdownMenu>
                 <DropdownMenuTrigger
-                render={<InputGroupButton variant={"outline"} size="sm" />}
+                  render={<InputGroupButton variant={"outline"} size="sm" />}
                 >
                   {model}
                   <ChevronDownIcon />
@@ -174,20 +189,23 @@ export function VoidAIDialog() {
                 <DropdownMenuContent align="start">
                   <DropdownMenuRadioGroup
                     value={model}
-                    onValueChange={(v) => {setModel(v); console.log(v)}}
+                    onValueChange={(v) => {
+                      setModel(v);
+                      console.log(v);
+                    }}
                   >
                     <DropdownMenuGroup>
                       {MODEL_PROVIDERS.map((mp) => (
                         <div key={mp.provider}>
                           <DropdownMenuLabel>{mp.provider}</DropdownMenuLabel>
                           {mp.models.map((m) => (
-                              <DropdownMenuRadioItem
-                                value={m.model}
-                                closeOnClick
-                                key={m.model}
-                              >
-                                {m.label}
-                              </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem
+                              value={m.model}
+                              closeOnClick
+                              key={m.model}
+                            >
+                              {m.label}
+                            </DropdownMenuRadioItem>
                           ))}
                         </div>
                       ))}
