@@ -87,13 +87,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   />
                 </Button>
                 <Button
-                  onClick={() => router.push("/search")}
+                  onClick={() => router.push("/explore")}
                   variant={"ghost"}
                   size="icon-lg"
                 >
                   <MagnifyingGlassIcon
                     size={64}
-                    weight={pathname === "/search" ? "fill" : "regular"}
+                    weight={pathname === "/explore" ? "fill" : "regular"}
                   />
                 </Button>
                 <Separator className={"bg-zinc-300"} />

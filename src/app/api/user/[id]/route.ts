@@ -33,6 +33,11 @@ export async function GET(
         as: "articles",
         pipeline: [
           {
+            $match: {
+              is_published: true,
+            },
+          },
+          {
             $sort: {
               createdAt: -1,
             },
@@ -61,6 +66,11 @@ export async function GET(
           },
           {
             $unwind: "$article",
+          },
+          {
+            $match: {
+              "article.is_published": true,
+            },
           },
           {
             $replaceRoot: {
