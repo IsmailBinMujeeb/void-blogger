@@ -17,6 +17,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/hooks/useAuth";
+import { authClient } from "@/lib/authClient";
+import { useRouter } from "next/navigation";
 import {
   CaretUpDownIcon,
   SparkleIcon,
@@ -29,6 +31,7 @@ import {
 export function NavUser() {
   const { isMobile } = useSidebar();
   const { user } = useAuth();
+  const router = useRouter();
 
   if (!user) return <></>;
 
@@ -81,7 +84,7 @@ export function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.push("/account")}>
                 <CheckCircleIcon />
                 Account
               </DropdownMenuItem>
@@ -95,7 +98,12 @@ export function NavUser() {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={async () => {
+                await authClient.signOut();
+                router.push("/login");
+              }}
+            >
               <SignOutIcon />
               Log out
             </DropdownMenuItem>

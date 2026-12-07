@@ -16,4 +16,12 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  user: {
+    changeEmail: {
+      enabled: true,
+      // There is no email provider wired up yet, so changes apply immediately
+      // for unverified accounts instead of requiring a confirmation link.
+      updateEmailWithoutVerification: true,
+    },
+  },
 });
