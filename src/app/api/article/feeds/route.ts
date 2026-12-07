@@ -6,6 +6,9 @@ export async function GET(request: NextRequest) {
   await connectDB();
   const articles = await articlesModel.aggregate([
     {
+      $match: { is_published: true },
+    },
+    {
       $lookup: {
         from: "user",
         foreignField: "_id",

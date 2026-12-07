@@ -26,6 +26,9 @@ export async function GET(request: NextRequest) {
         foreignField: "_id",
         pipeline: [
           {
+            $match: { is_published: true },
+          },
+          {
             $lookup: {
               from: "user",
               foreignField: "_id",

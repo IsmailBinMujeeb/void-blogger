@@ -26,11 +26,13 @@ export async function POST(request: NextRequest) {
       content,
       excerpt,
       cover_image,
+      publish = false,
     }: {
       title: string;
       content: JSONContent;
       excerpt: string;
       cover_image: string;
+      publish?: boolean;
     } = body;
 
     if (!title || !content || !excerpt || !cover_image) {
@@ -77,6 +79,9 @@ export async function POST(request: NextRequest) {
       slug,
       excerpt,
       cover_image,
+      status: publish ? "published" : "draft",
+      is_published: publish,
+      published_at: publish ? new Date() : null,
     })) as IArticle;
 
     if (!newArticle) {

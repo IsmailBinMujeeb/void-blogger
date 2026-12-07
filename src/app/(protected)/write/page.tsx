@@ -51,6 +51,7 @@ export default function Page() {
 
       if (!title || title.length < 5 || title.length > 255) {
         toast.add({ title: "Invalid title length.", type: "error" });
+        return;
       }
       toast.promise(
         axios.post<{success: boolean, message: string, data: {slug: string}}>(`/api/article/create`, {
@@ -72,11 +73,44 @@ export default function Page() {
     [router],
   );
 
+  const onPublish = useCallback(
+    async (c: JSONContent) => {
+      const title = c?.content?.[0]?.content?.[0]?.text;
+
+      if (!title || title.length < 5 || title.length > 255) {
+        toast.add({ title: "Invalid title length.", type: "error" });
+        return;
+      }
+      toast.promise(
+        axios.post<{ success: boolean; message: string; data: { slug: string } }>(
+          `/api/article/create`,
+          {
+            content: c,
+            title: title,
+            cover_image: "/void.png",
+            excerpt: "Test excerpt...",
+            publish: true,
+          },
+        ),
+        {
+          error: () => `Failed to publish article`,
+          loading: `Publishing article...`,
+          success() {
+            router.push(`/feeds`);
+            return `Article published`;
+          },
+        },
+      );
+    },
+    [router],
+  );
+
   return (
     <Sidebar>
       <FullEditor
         content={content}
         onSave={onSave}
+        onPublish={onPublish}
         onChange={(c) => {
           setContent(c);
         }}

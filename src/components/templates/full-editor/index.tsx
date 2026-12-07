@@ -51,6 +51,7 @@ export interface FullEditorProps {
   markdownFilename?: string;
   onChange?: (content: JSONContent) => void;
   onSave: (content: JSONContent) => void;
+  onPublish?: (content: JSONContent) => void;
   placeholder?: string;
   searchUsers?: (query: string) => MentionItem[] | Promise<MentionItem[]>;
   variant?: RichTextEditorVariant;
@@ -111,6 +112,7 @@ const FullEditorInner = ({
   markdownFilename = "document.md",
   onChange,
   onSave,
+  onPublish,
   placeholder = "Start typing...",
   searchUsers = () => [],
   variant = "default",
@@ -162,6 +164,11 @@ const FullEditorInner = ({
       <RichTextEditor editor={editor} variant={variant}>
         <FullEditorToolbar
           onSave={() => onSave(content as JSONContent)}
+          onPublish={
+            onPublish
+              ? () => onPublish(content as JSONContent)
+              : undefined
+          }
           content={content as JSONContent}
           editor={editor}
           markdownFilename={markdownFilename}

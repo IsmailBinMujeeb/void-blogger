@@ -7,18 +7,20 @@ import { MarkdownToolbar } from "@/components/extensions/markdown/toolbar";
 import { TableToolbar } from "@/components/extensions/table/toolbar";
 import { Button } from "@/components/ui/button";
 import type { Editor, JSONContent } from "@tiptap/react";
-import { FloppyDiskBackIcon } from "@phosphor-icons/react";
+import { FloppyDiskBackIcon, GlobeIcon } from "@phosphor-icons/react";
 
 export const FullEditorToolbar = ({
   editor,
   markdownFilename,
   onSave,
+  onPublish,
   content,
 }: {
   editor: Editor | null;
   markdownFilename: string;
   content: JSONContent;
   onSave: (content: JSONContent) => void;
+  onPublish?: (content: JSONContent) => void;
 }) => (
   <RichTextEditor.Toolbar>
     <RichTextEditor.ControlsGroup>
@@ -73,8 +75,13 @@ export const FullEditorToolbar = ({
       <RichTextEditor.Undo />
       <RichTextEditor.Redo />
     </RichTextEditor.ControlsGroup>
-    <Button onClick={() => onSave(content)} className="ml-auto">
+    <Button onClick={() => onSave(content)} variant="outline" className="ml-auto">
       <FloppyDiskBackIcon weight={"fill"} /> Save
     </Button>
+    {onPublish && (
+      <Button onClick={() => onPublish(content)}>
+        <GlobeIcon weight={"fill"} /> Publish
+      </Button>
+    )}
   </RichTextEditor.Toolbar>
 );

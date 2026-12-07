@@ -27,11 +27,13 @@ export async function POST(
       content,
       excerpt,
       cover_image,
+      publish,
     }: {
       title: string;
       content: JSONContent;
       excerpt: string;
       cover_image: string;
+      publish?: boolean;
     } = body;
 
     if (!id || !mongoose.isValidObjectId(id)) {
@@ -90,6 +92,11 @@ export async function POST(
     isArticleExist.content = content;
     isArticleExist.excerpt = excerpt;
     isArticleExist.cover_image = cover_image;
+    if (publish) {
+      isArticleExist.status = "published";
+      isArticleExist.is_published = true;
+      isArticleExist.published_at = isArticleExist.published_at ?? new Date();
+    }
     await isArticleExist.save();
 
     return NextResponse.json({

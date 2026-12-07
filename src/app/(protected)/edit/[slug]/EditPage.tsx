@@ -103,6 +103,33 @@ export default function Page() {
     );
   }
 
+  async function onPublish(c: JSONContent) {
+    if (!article) return;
+    const title = c?.content?.[0]?.content?.[0]?.text;
+
+    if (!title || title.length < 5 || title.length > 255) {
+      toast.add({ title: "Invalid title length.", type: "error" });
+      return;
+    }
+    toast.promise(
+      axios.post(`/api/article/edit/${article._id}`, {
+        content: c,
+        title: title,
+        cover_image: "/void.png",
+        excerpt: "Test excerpt...",
+        publish: true,
+      }),
+      {
+        error: () => `Failed to publish article`,
+        loading: `Publishing article...`,
+        success() {
+          router.push(`/article/${article.slug}`);
+          return `Article published`;
+        },
+      },
+    );
+  }
+
   if (loading) {
     return (
       <div className="h-screen w-screen flex justify-center align-middle">
@@ -116,6 +143,7 @@ export default function Page() {
       <FullEditor
         content={content}
         onSave={onSave}
+        onPublish={onPublish}
         onChange={(c) => {
           setContent(c);
         }}
