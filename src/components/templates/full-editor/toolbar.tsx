@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import type { Editor, JSONContent } from "@tiptap/react";
 import { FloppyDiskBackIcon, GlobeIcon } from "@phosphor-icons/react";
 
+import { AiWritingMenu } from "./ai-menu";
+
 export const FullEditorToolbar = ({
   editor,
   markdownFilename,
@@ -74,6 +76,9 @@ export const FullEditorToolbar = ({
     <RichTextEditor.ControlsGroup>
       <RichTextEditor.Undo />
       <RichTextEditor.Redo />
+    </RichTextEditor.ControlsGroup>
+    <RichTextEditor.ControlsGroup>
+      <AiWritingMenu editor={editor} />
     </RichTextEditor.ControlsGroup>
     <Button onClick={() => onSave(content)} variant="outline" className="ml-auto">
       <FloppyDiskBackIcon weight={"fill"} /> Save
