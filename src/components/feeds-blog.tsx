@@ -14,6 +14,7 @@ import { getPostStats } from "@/lib/getPostStats";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useRouter } from "next/navigation";
+import EmptyState from "./empty-state";
 
 dayjs.extend(relativeTime);
 
@@ -51,6 +52,7 @@ const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsT
         </Select>
       </div>
 
+        {!blogPosts.length && <><EmptyState  title="No Articles Found" description="You don't have articles to read, right now. Create a new article."/></>}
       <div className="mt-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         {blogPosts.map((post) => (
           <Card

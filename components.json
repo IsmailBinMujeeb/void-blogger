@@ -24,6 +24,7 @@
   "registries": {
     "@editorcn": "https://www.rtecn.space/r/styles/{style}/{name}.json",
     "@shadcnloaders": "https://shadcn-loaders.vercel.app/r/{name}.json",
-    "@klarhimmel": "https://ui.klarhimmel.com/r/{name}.json"
+    "@klarhimmel": "https://ui.klarhimmel.com/r/{name}.json",
+    "@calmui": "https://calmui.dev/r/{name}.json"
   }
 }
