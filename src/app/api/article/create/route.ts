@@ -1,6 +1,8 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/lib/dbConnect";
 import articlesModel, { IArticle } from "@/models/articles.model";
+import { normalizeTags, replaceArticleTags } from "@/lib/articleTags";
+import { isValidSlug, slugify } from "@/lib/slug";
 import { JSONContent } from "@tiptap/core";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -27,23 +29,26 @@ export async function POST(request: NextRequest) {
       excerpt,
       cover_image,
       publish = false,
+      slug: rawSlug,
+      tags: rawTags,
     }: {
       title: string;
       content: JSONContent;
       excerpt: string;
       cover_image: string;
       publish?: boolean;
+      slug?: string;
+      tags?: unknown;
     } = body;
 
     if (!title || !content || !excerpt || !cover_image) {
-        console.log(title, content, excerpt, cover_image)
       return NextResponse.json(
         {
           success: false,
           message: "All fields are required.",
           data: null,
         },
-        { status: 401 },
+        { status: 400 },
       );
     }
 
@@ -54,22 +59,39 @@ export async function POST(request: NextRequest) {
           message: "Title length must be between 5 to 255 characters.",
           data: null,
         },
-        { status: 401 },
+        { status: 400 },
       );
     }
 
-    const slug = title.toLowerCase().replaceAll(" ", "-");
+    const slug = slugify(
+      typeof rawSlug === "string" && rawSlug.trim() ? rawSlug : title,
+    );
+
+    if (!isValidSlug(slug)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Slug must be at least 3 characters and may only contain letters, numbers, and hyphens.",
+          data: null,
+        },
+        { status: 400 },
+      );
+    }
 
     await connectDB();
 
-    const isSlugExist = await articlesModel.findOne({slug});
+    const isSlugExist = await articlesModel.findOne({ slug });
 
     if (isSlugExist) {
-        return NextResponse.json({
-        success: false,
-        message: "Duplicared slugs found.",
-        data: null,
-      });
+      return NextResponse.json(
+        {
+          success: false,
+          message: "An article with this slug already exists.",
+          data: null,
+        },
+        { status: 409 },
+      );
     }
 
     const newArticle = (await articlesModel.create({
@@ -92,10 +114,13 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    const tags = normalizeTags(rawTags);
+    await replaceArticleTags(newArticle._id, tags);
+
     return NextResponse.json({
       success: true,
       message: "Data received successfully",
-      data: {slug},
+      data: { slug, tags },
     });
   } catch (error) {
     return NextResponse.json(

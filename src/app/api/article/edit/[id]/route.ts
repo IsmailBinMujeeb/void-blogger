@@ -1,6 +1,8 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/lib/dbConnect";
 import articlesModel, { IArticle } from "@/models/articles.model";
+import { normalizeTags, replaceArticleTags } from "@/lib/articleTags";
+import { isValidSlug, slugify } from "@/lib/slug";
 import { JSONContent } from "@tiptap/core";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
@@ -28,12 +30,16 @@ export async function POST(
       excerpt,
       cover_image,
       publish,
+      slug: rawSlug,
+      tags: rawTags,
     }: {
       title: string;
       content: JSONContent;
       excerpt: string;
       cover_image: string;
       publish?: boolean;
+      slug?: string;
+      tags?: unknown;
     } = body;
 
     if (!id || !mongoose.isValidObjectId(id)) {
@@ -48,7 +54,6 @@ export async function POST(
     }
 
     if (!title || !content || !excerpt || !cover_image) {
-      console.log(title, content, excerpt, cover_image);
       return NextResponse.json(
         {
           success: false,
@@ -72,10 +77,10 @@ export async function POST(
 
     await connectDB();
 
-    const isArticleExist = await articlesModel.findOne({
+    const isArticleExist = (await articlesModel.findOne({
       _id: id,
       author_id: userId,
-    }) as IArticle;
+    })) as IArticle;
 
     if (!isArticleExist) {
       return NextResponse.json(
@@ -88,10 +93,46 @@ export async function POST(
       );
     }
 
+    const nextSlug =
+      typeof rawSlug === "string" && rawSlug.trim()
+        ? slugify(rawSlug)
+        : isArticleExist.slug;
+
+    if (!isValidSlug(nextSlug)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Slug must be at least 3 characters and may only contain letters, numbers, and hyphens.",
+          data: null,
+        },
+        { status: 400 },
+      );
+    }
+
+    if (nextSlug !== isArticleExist.slug) {
+      const slugTaken = await articlesModel.findOne({
+        slug: nextSlug,
+        _id: { $ne: id },
+      });
+
+      if (slugTaken) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "An article with this slug already exists.",
+            data: null,
+          },
+          { status: 409 },
+        );
+      }
+    }
+
     isArticleExist.title = title;
     isArticleExist.content = content;
     isArticleExist.excerpt = excerpt;
     isArticleExist.cover_image = cover_image;
+    isArticleExist.slug = nextSlug;
     if (publish) {
       isArticleExist.status = "published";
       isArticleExist.is_published = true;
@@ -99,9 +140,16 @@ export async function POST(
     }
     await isArticleExist.save();
 
+    // Only sync tags when the client explicitly sent a list, so saving a draft
+    // from the editor does not wipe tags added from the publish panel.
+    if (Array.isArray(rawTags)) {
+      await replaceArticleTags(isArticleExist._id, normalizeTags(rawTags));
+    }
+
     return NextResponse.json({
       success: true,
       message: "Article updated successfully",
+      data: { slug: nextSlug },
     });
   } catch (error) {
     return NextResponse.json(

@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "./ui/toast";
 import axios from "axios";
+import { Badge } from "./ui/badge";
 
 export default function AuthorCard({
   name,
@@ -22,6 +23,7 @@ export default function AuthorCard({
   image,
   readtime,
   date,
+  tags = [],
 }: {
   name: string;
   email: string;
@@ -31,6 +33,7 @@ export default function AuthorCard({
   image: string;
   readtime: string;
   date: string;
+  tags?: { slug: string; name: string }[];
   vote?: "upvote" | "downvote" | null;
 }) {
   const router = useRouter();
@@ -141,11 +144,22 @@ export default function AuthorCard({
           </AvatarFallback>
         </Avatar>
       </div>
-      <span className="font-medium text-2xl tracking-tight underline cursor-pointer" onClick={() => router.push(`/user/${userId}`)}>{name}</span>
+      <span
+        className="font-medium text-2xl tracking-tight underline cursor-pointer"
+        onClick={() => router.push(`/user/${userId}`)}
+      >
+        {name}
+      </span>
       <span className="mt-1 text-muted-foreground">{email}</span>
       <span className="mt-1 text-muted-foreground">
         {readtime} • {date}
       </span>
+
+      <div className="flex flex-wrap justify-center gap-2">
+        {tags.map((tag) => (
+          <Badge variant="secondary" key={tag.slug}>{tag.name}</Badge>
+        ))}
+      </div>
 
       <div className="mt-8 flex w-full items-center justify-center gap-2">
         <Button size="icon-lg" variant="outline" onClick={handleUpVote}>

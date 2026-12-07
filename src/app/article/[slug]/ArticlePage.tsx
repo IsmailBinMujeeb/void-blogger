@@ -109,6 +109,7 @@ export default function Page() {
         email={article.authorEmail}
         image={article.authorImage}
         userId={article.authorId}
+        tags={article.tags}
         readtime={stats.readtime}
         date={stats.date}
         articleId={article._id.toString()}

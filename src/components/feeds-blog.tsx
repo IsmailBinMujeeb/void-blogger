@@ -30,6 +30,7 @@ export interface IFeed extends IArticle {
   image: string;
   vote: "upvote" | "downvote" | null;
   is_bookmarked: boolean;
+  tags?: { name: string; slug: string }[];
 }
 
 const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsType?: "draft" | "post" }) => {
