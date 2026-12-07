@@ -1,6 +1,7 @@
 "use client";
 
 import { IFeed } from "@/components/feeds-blog";
+import { CoverInput } from "@/components/cover-input";
 import { OrbitingSpheres } from "@/components/loader";
 import Sidebar from "@/components/sidebar";
 import { FullEditor } from "@/components/templates/full-editor";
@@ -42,6 +43,7 @@ export default function Page() {
   const router = useRouter();
   const { slug } = useParams<{ slug: string }>();
   const [article, setArticle] = useState<IFeed>();
+  const [coverImage, setCoverImage] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export default function Page() {
         }
 
         setArticle(res.data.data);
+        setCoverImage(res.data.data.image ?? "");
         const dataContent = res.data.data.content;
 
         if (typeof dataContent === "string") {
@@ -83,13 +86,13 @@ export default function Page() {
 
     if (!title || title.length < 5 || title.length > 255) {
       toast.add({ title: "Invalid title length.", type: "error" });
-      return
+      return;
     }
     toast.promise(
       axios.post(`/api/article/edit/${article._id}`, {
         content: c,
         title: title,
-        cover_image: "/void.png",
+        cover_image: coverImage || "/void.png",
         excerpt: "Test excerpt...",
       }),
       {
@@ -115,7 +118,7 @@ export default function Page() {
       axios.post(`/api/article/edit/${article._id}`, {
         content: c,
         title: title,
-        cover_image: "/void.png",
+        cover_image: coverImage || "/void.png",
         excerpt: "Test excerpt...",
         publish: true,
       }),
@@ -140,6 +143,9 @@ export default function Page() {
 
   return (
     <Sidebar>
+      <div className="max-w-5xl mx-auto">
+
+      <CoverInput value={coverImage} onChange={setCoverImage} />
       <FullEditor
         content={content}
         onSave={onSave}
@@ -149,6 +155,7 @@ export default function Page() {
         }}
         variant="subtle"
       />
+      </div>
     </Sidebar>
   );
 }

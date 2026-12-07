@@ -20,6 +20,11 @@ export async function GET(request: NextRequest) {
       $match: { author_id: new mongoose.Types.ObjectId(userId) },
     },
     {
+      $sort: {
+        createdAt: -1,
+      },
+    },
+    {
       $lookup: {
         from: "user",
         foreignField: "_id",

@@ -21,9 +21,9 @@ import { OrbitingSpheres } from "@/components/loader";
 import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/hooks/useAuth";
 import { authClient } from "@/lib/authClient";
+import { uploadImage } from "@/lib/uploadImage";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CameraIcon } from "@phosphor-icons/react";
-import axios from "axios";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import z from "zod";
@@ -59,23 +59,6 @@ const passwordSchema = z
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-
-async function uploadAvatar(file: File) {
-  const formData = new FormData();
-  formData.append("file", file);
-
-  const response = await axios.post<{
-    success: boolean;
-    message: string;
-    url: string | null;
-  }>("/api/user/avatar", formData);
-
-  if (!response.data.success || !response.data.url) {
-    throw new Error(response.data.message || "Failed to upload image.");
-  }
-
-  return response.data.url;
-}
 
 export function AccountSettings() {
   const { user, isLoading } = useAuth();
@@ -167,7 +150,7 @@ function ProfileSection({
         let imageUrl = image;
 
         if (file) {
-          imageUrl = await uploadAvatar(file);
+          imageUrl = await uploadImage(file, "/api/user/avatar");
         }
 
         const { error } = await authClient.updateUser({

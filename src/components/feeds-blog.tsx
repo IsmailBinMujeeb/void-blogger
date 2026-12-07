@@ -64,8 +64,8 @@ const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsT
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <img
                   alt={post.title}
-                  className="object-contain"
-                  // sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   src={post.image}
                 />
               </div>

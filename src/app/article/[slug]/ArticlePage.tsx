@@ -100,6 +100,7 @@ export default function Page() {
       <PostViewer
         onSave={() => []}
         content={article.content}
+        cover={article.image}
         variant="subtle"
         className="my-28"
       />

@@ -46,6 +46,7 @@ import "@/components/extensions/table/style.css";
 export interface FullEditorProps {
   className?: string;
   content?: Content;
+  cover?: string;
   markdownFilename?: string;
   onChange?: (content: JSONContent) => void;
   onSave: (content: JSONContent) => void;
@@ -95,6 +96,7 @@ export function renderPostContent(content: JSONContent) {
 const FullEditorInner = ({
   className,
   content,
+  cover,
   onChange,
   placeholder = "Start typing...",
   searchUsers = () => [],
@@ -144,7 +146,21 @@ const FullEditorInner = ({
 
   return (
     <div className={cn("relative", "max-w-3xl", "mx-auto", className)}>
-      <RichTextEditor editor={editor} variant={variant} editable={false} className="border-none">
+      {cover && (
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg border-none bg-muted">
+          <img
+            src={cover}
+            alt="Article cover preview"
+            className="w-full object-center"
+          />
+        </div>
+      )}
+      <RichTextEditor
+        editor={editor}
+        variant={variant}
+        editable={false}
+        className="border-none"
+      >
         <RichTextEditor.BubbleMenu editor={editor} />
         <RichTextEditor.Content className="px-2 border-none" />
         {/* <RichTextEditor.Footer showWordCount /> */}
