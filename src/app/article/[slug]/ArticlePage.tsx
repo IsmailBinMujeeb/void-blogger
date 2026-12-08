@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { PostViewer } from "@/components/templates/viewer";
 import { Navbar } from "@/components/library/navbar";
 import AuthorCard from "@/components/author-card";
+import { Comments } from "@/components/comments";
 import { getPostStats } from "@/lib/getPostStats";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -115,6 +116,10 @@ export default function Page() {
         articleId={article._id.toString()}
         vote={article.vote}
         is_bookmarked={article.is_bookmarked}
+      />
+      <Comments
+        articleId={article._id.toString()}
+        key={article._id.toString()}
       />
     </>
   );
