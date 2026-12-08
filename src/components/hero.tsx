@@ -16,7 +16,7 @@ const Hero = () => {
           </span>
         </h2>
         <p className="mt-6 text-balance text-center text-muted-foreground text-xl tracking-[-0.01em] sm:text-2xl sm:leading-normal md:text-3xl">
-          Turn YouTube videos into beautifully written blogs with AI. Write, publish, discover, and manage all your content in one place.
+          From your first thought to your final publish, Void gives you the tools to write, enhance, and share your stories with the world.
         </p>
         <div className="mx-auto mt-10 flex w-full max-w-xs flex-col items-center justify-center gap-4 sm:flex-row">
           <Button className="w-full sm:w-auto" size="lg" onClick={() => router.push("/signup")}>

@@ -2,6 +2,9 @@
 
 import Hero from "@/components/hero";
 import { Navbar } from "@/components/library/navbar";
+import Stats from "@/components/stats";
+import Testimonials from "@/components/testimonials";
+import FAQ from "@/components/faq";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -15,6 +18,9 @@ export default function Home() {
         }}
       />
       <Hero />
+      <Stats />
+      <Testimonials/>
+      <FAQ/>
       <Footer />
     </>
   );

@@ -1,26 +1,28 @@
+"use client";
+
 import {
-  DribbbleLogoIcon,
   GithubLogoIcon,
-  TwitterLogoIcon,
+  XLogoIcon,
+  LinkedinLogoIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 
 const links = [
   {
     title: "About",
-    href: "/#about",
+    href: "/about",
   },
   {
     title: "Contact",
-    href: "/#contact",
+    href: "/contact-us",
   },
   {
     title: "Terms of Service",
-    href: "/#terms",
+    href: "/terms",
   },
   {
     title: "Privacy Policy",
-    href: "/#privacy",
+    href: "/privacy",
   },
 ];
 
@@ -44,18 +46,21 @@ const Footer = () => {
         </div>
         <div className="flex flex-col-reverse items-center justify-between gap-4 px-2 pt-4 pb-2 sm:flex-row">
           <p className="font-medium text-muted-foreground text-sm">
-            Copyright &copy; 2026 Void. All rights
-            reserved.
+            Made with 💙 by{" "}
+            <Link href="https://ismail.is-a.dev/" className="underline italic">
+              Ismail Bin Mujeeb
+            </Link>
+            .
           </p>
 
           <div className="flex items-center gap-4">
-            <Link href="/">
-              <DribbbleLogoIcon className="h-5 w-5 text-muted-foreground" />
+            <Link href="https://www.linkedin.com/in/ismailbinmujeeb/">
+              <LinkedinLogoIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
-            <Link href="/">
-              <TwitterLogoIcon className="h-5 w-5 text-muted-foreground" />
+            <Link href="https://x.com/IsmailBinMujeeb">
+              <XLogoIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
-            <Link href="/">
+            <Link href="https://github.com/ismailBinMujeeb/">
               <GithubLogoIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
           </div>
