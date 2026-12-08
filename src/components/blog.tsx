@@ -32,16 +32,16 @@ export default function Blog({ posts, user }: { posts: IFeed[], user: string }) 
                 <h3 className="text-pretty font-medium text-xl tracking-[-0.015em]">
                   {post.title}
                 </h3>
-                {/* <div className="mt-4 flex flex-wrap items-center gap-2">
-                  {["New"].map((tag) => (
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {post.tags && post.tags.map((tag) => (
                     <Badge
-                      className="bg-indigo-500/10 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-400"
-                      key={tag}
+                      className="bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary"
+                      key={tag.slug}
                     >
-                      {tag}
+                      {tag.name}
                     </Badge>
                   ))}
-                </div> */}
+                </div>
                 <div className="mt-4 flex items-center gap-1">
                   <div className="flex items-center gap-1.5 text-muted-foreground text-sm">
                     <CalendarDays className="h-4 w-4" />{" "}

@@ -20,6 +20,36 @@ export async function GET(request: NextRequest) {
       $unwind: "$author",
     },
     {
+      $lookup: {
+        from: "articletags",
+        let: { articleId: "$_id" },
+        pipeline: [
+          {
+            $match: {
+              $expr: { $eq: ["$article_id", "$$articleId"] },
+            },
+          },
+          {
+            $lookup: {
+              from: "tags",
+              localField: "tag_id",
+              foreignField: "_id",
+              as: "tag",
+            },
+          },
+          { $unwind: "$tag" },
+          {
+            $project: {
+              _id: 0,
+              name: "$tag.name",
+              slug: "$tag.slug",
+            },
+          },
+        ],
+        as: "tags",
+      },
+    },
+    {
       $project: {
         _id: 1,
         slug: 1,
@@ -27,6 +57,7 @@ export async function GET(request: NextRequest) {
         content: 1,
         is_published: 1,
         published_at: 1,
+        tags: 1,
         status: 1,
         createdAt: 1,
         image: "$cover_image",

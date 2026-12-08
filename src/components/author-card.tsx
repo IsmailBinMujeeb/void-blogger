@@ -155,9 +155,9 @@ export default function AuthorCard({
         {readtime} • {date}
       </span>
 
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-wrap justify-center gap-2 mt-4">
         {tags.map((tag) => (
-          <Badge variant="secondary" key={tag.slug}>{tag.name}</Badge>
+          <Badge variant="secondary" className="bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary" key={tag.slug}>{tag.name}</Badge>
         ))}
       </div>
 

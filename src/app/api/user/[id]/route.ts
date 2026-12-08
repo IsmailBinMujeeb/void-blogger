@@ -42,6 +42,36 @@ export async function GET(
               createdAt: -1,
             },
           },
+          {
+            $lookup: {
+              from: "articletags",
+              let: { articleId: "$_id" },
+              pipeline: [
+                {
+                  $match: {
+                    $expr: { $eq: ["$article_id", "$$articleId"] },
+                  },
+                },
+                {
+                  $lookup: {
+                    from: "tags",
+                    localField: "tag_id",
+                    foreignField: "_id",
+                    as: "tag",
+                  },
+                },
+                { $unwind: "$tag" },
+                {
+                  $project: {
+                    _id: 0,
+                    name: "$tag.name",
+                    slug: "$tag.slug",
+                  },
+                },
+              ],
+              as: "tags",
+            },
+          },
         ],
       },
     },
@@ -62,6 +92,48 @@ export async function GET(
               localField: "article_id",
               foreignField: "_id",
               as: "article",
+              pipeline: [
+                {
+                  $match: {
+                    is_published: true,
+                  },
+                },
+                {
+                  $sort: {
+                    createdAt: -1,
+                  },
+                },
+                {
+                  $lookup: {
+                    from: "articletags",
+                    let: { articleId: "$_id" },
+                    pipeline: [
+                      {
+                        $match: {
+                          $expr: { $eq: ["$article_id", "$$articleId"] },
+                        },
+                      },
+                      {
+                        $lookup: {
+                          from: "tags",
+                          localField: "tag_id",
+                          foreignField: "_id",
+                          as: "tag",
+                        },
+                      },
+                      { $unwind: "$tag" },
+                      {
+                        $project: {
+                          _id: 0,
+                          name: "$tag.name",
+                          slug: "$tag.slug",
+                        },
+                      },
+                    ],
+                    as: "tags",
+                  },
+                },
+              ],
             },
           },
           {
@@ -108,6 +180,7 @@ export async function GET(
               title: "$$bookmark.title",
               is_published: "$$bookmark.is_published",
               published_at: "$$bookmark.published_at",
+              tags: "$$bookmark.tags",
               status: "$$bookmark.status",
               createdAt: "$$bookmark.createdAt",
               cover_image: "$$bookmark.cover_image",
@@ -124,6 +197,7 @@ export async function GET(
               title: "$$article.title",
               is_published: "$$article.is_published",
               published_at: "$$article.published_at",
+              tags: "$$article.tags",
               status: "$$article.status",
               createdAt: "$$article.createdAt",
               cover_image: "$$article.cover_image",

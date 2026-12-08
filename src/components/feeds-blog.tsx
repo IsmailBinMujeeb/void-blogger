@@ -33,7 +33,13 @@ export interface IFeed extends IArticle {
   tags?: { name: string; slug: string }[];
 }
 
-const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsType?: "draft" | "post" }) => {
+const FeedsBlog = ({
+  blogPosts,
+  postsType = "post",
+}: {
+  blogPosts: IFeed[];
+  postsType?: "draft" | "post";
+}) => {
   const router = useRouter();
   return (
     <div className="mx-auto max-w-(--breakpoint-xl) py-2 xl:px-0">
@@ -53,13 +59,26 @@ const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsT
         </Select>
       </div>
 
-        {!blogPosts.length && <><EmptyState  title="No Articles Found" description="You don't have articles to read, right now. Create a new article."/></>}
+      {!blogPosts.length && (
+        <>
+          <EmptyState
+            title="No Articles Found"
+            description="You don't have articles to read, right now. Create a new article."
+          />
+        </>
+      )}
       <div className="mt-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         {blogPosts.map((post) => (
           <Card
             className="gap-3 bg-muted/30 py-0 shadow-none cursor-pointer"
             key={post.title}
-            onClick={() => router.push(postsType === "post" ? `/article/${post.slug}` : `/edit/${post.slug}`)}
+            onClick={() =>
+              router.push(
+                postsType === "post"
+                  ? `/article/${post.slug}`
+                  : `/edit/${post.slug}`,
+              )
+            }
           >
             <CardHeader className="p-1.5 pb-0">
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
@@ -71,15 +90,28 @@ const FeedsBlog = ({ blogPosts, postsType="post" }: { blogPosts: IFeed[], postsT
                 />
               </div>
             </CardHeader>
-            <CardContent className="px-4 pt-0 pb-5">
-              <Badge variant="secondary">
-                {`${getPostStats(post.content as JSONContent).readingTime} min`}
-              </Badge>
+            <CardContent className="px-4 pt-0 pb-5 flex flex-col justify-between">
+              <div>
+                <Badge variant="secondary">
+                  {`${getPostStats(post.content as JSONContent).readingTime} min`}
+                </Badge>
 
-              <h3 className="mt-4 font-medium text-[1.4rem] text-xl tracking-[-0.015em]">
-                {post.title}
-              </h3>
-              <div className="mt-6 flex items-center justify-between">
+                <h3 className="mt-4 font-medium text-[1.4rem] text-xl tracking-[-0.015em]">
+                  {post.title}
+                </h3>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {post.tags &&
+                    post.tags.map((tag) => (
+                      <Badge
+                        className="bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary"
+                        key={tag.slug}
+                      >
+                        {tag.name}
+                      </Badge>
+                    ))}
+                </div>
+              </div>
+              <div className="mt-auto flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <img
                     alt={post.author}
