@@ -91,7 +91,6 @@ const FeedsBlog = ({
               </div>
             </CardHeader>
             <CardContent className="px-4 pt-0 pb-5 flex flex-col justify-between">
-              <div>
                 <Badge variant="secondary">
                   {`${getPostStats(post.content as JSONContent).readingTime} min`}
                 </Badge>
@@ -110,8 +109,7 @@ const FeedsBlog = ({
                       </Badge>
                     ))}
                 </div>
-              </div>
-              <div className="mt-auto flex items-center justify-between">
+              <div className="mt-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <img
                     alt={post.author}
