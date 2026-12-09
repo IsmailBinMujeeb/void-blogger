@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/lib/dbConnect";
+import { syncArticleEmbedding } from "@/lib/embeddings";
 import articlesModel, { IArticle } from "@/models/articles.model";
 import { normalizeTags, replaceArticleTags } from "@/lib/articleTags";
 import { isValidSlug, slugify } from "@/lib/slug";
@@ -116,6 +117,12 @@ export async function POST(request: NextRequest) {
 
     const tags = normalizeTags(rawTags);
     await replaceArticleTags(newArticle._id, tags);
+
+    try {
+      await syncArticleEmbedding(newArticle);
+    } catch (error) {
+      console.error("Failed to generate article embedding:", error);
+    }
 
     return NextResponse.json({
       success: true,

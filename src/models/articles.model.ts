@@ -11,6 +11,9 @@ export interface IArticle extends Document {
   status: "draft" | "published";
   is_published: boolean;
   published_at: Date | null;
+  embeddings?: number[];
+  embeddings_dimension?: number;
+  embeddings_updated_at?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +58,19 @@ const articleSchema = new Schema<IArticle>(
       default: false,
     },
     published_at: {
+      type: Date,
+      default: null,
+    },
+    embeddings: {
+      type: [Number],
+      default: undefined,
+      select: false,
+    },
+    embeddings_dimension: {
+      type: Number,
+      default: null,
+    },
+    embeddings_updated_at: {
       type: Date,
       default: null,
     },

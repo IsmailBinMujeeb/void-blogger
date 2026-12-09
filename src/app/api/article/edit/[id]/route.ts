@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/lib/dbConnect";
+import { syncArticleEmbedding } from "@/lib/embeddings";
 import articlesModel, { IArticle } from "@/models/articles.model";
 import { normalizeTags, replaceArticleTags } from "@/lib/articleTags";
 import { isValidSlug, slugify } from "@/lib/slug";
@@ -144,6 +145,12 @@ export async function POST(
     // from the editor does not wipe tags added from the publish panel.
     if (Array.isArray(rawTags)) {
       await replaceArticleTags(isArticleExist._id, normalizeTags(rawTags));
+    }
+
+    try {
+      await syncArticleEmbedding(isArticleExist);
+    } catch (error) {
+      console.error("Failed to generate article embedding:", error);
     }
 
     return NextResponse.json({

@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import { NavUser } from "@/components/nav-user";
-import { Label } from "@/components/ui/label";
 import {
   Sidebar,
   SidebarContent,
@@ -11,23 +10,18 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
-  SidebarInput,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui/sidebar";
-import { Switch } from "@/components/ui/switch";
 import {
-  TrayIcon,
-  FileIcon,
   House,
   BookmarkIcon,
   MagnifyingGlassIcon,
   Folders,
-  Sparkle,
+  SparkleIcon,
 } from "@phosphor-icons/react";
-import { Bookmark, Feather, Newspaper, Rss } from "lucide-react";
+import { Feather } from "lucide-react";
 import { Button } from "./ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
@@ -37,7 +31,6 @@ import { VoidAIDialog } from "./voidAiDialog";
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const { setOpen } = useSidebar();
   const router = useRouter();
   const pathname = usePathname();
   return (
@@ -113,6 +106,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 >
                   <Folders
                     weight={pathname === "/drafts" ? "fill" : "regular"}
+                  />
+                </Button>
+                <Button
+                  onClick={() => router.push("/void-ai")}
+                  variant={"ghost"}
+                  size={"icon-lg"}
+                  aria-label="Open Void AI chat"
+                >
+                  <SparkleIcon
+                    weight={pathname === "/void-ai" ? "fill" : "regular"}
+                    color={"#432dd7"}
                   />
                 </Button>
                 <VoidAIDialog />

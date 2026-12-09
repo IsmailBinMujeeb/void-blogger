@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Sparkle } from "@phosphor-icons/react";
+import { Sparkle, YoutubeLogoIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { toast } from "./ui/toast";
 import axios from "axios";
@@ -82,7 +82,7 @@ export function VoidAIDialog() {
         <DialogTrigger
           render={
             <Button variant="ghost" size="icon-lg">
-              <Sparkle color={"#432dd7"} />
+              <YoutubeLogoIcon />
             </Button>
           }
         />
